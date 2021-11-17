@@ -1,4 +1,15 @@
-# How to build and run from source
+
+## Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [Prerequisites](#prerequisites)
+  - [`Node.js`](#nodejs)
+  - [`ionic` framework](#ionic-framework)
+  - [Amazon Amplify](#amazon-amplify)
+  - [Android Studio (Android SDK)](#android-studio-android-sdk)
+- [Build and run the project](#build-and-run-the-project)
+  - [Run in browser](#run-in-browser)
+  - [Run in Android Studio](#run-in-android-studio)
 
 ## Prerequisites
 

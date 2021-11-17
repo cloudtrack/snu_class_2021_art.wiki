@@ -3,6 +3,7 @@
 ## Table of Contents
 
 - [Table of Contents](#table-of-contents)
+- [Useful links](#useful-links)
 - [Prerequisites](#prerequisites)
 - [Build and run the project](#build-and-run-the-project)
   - [Prepare the project](#prepare-the-project)
@@ -11,6 +12,13 @@
 - [Project management conventions](#project-management-conventions)
   - [Branch management](#branch-management)
   - [Commit conventions](#commit-conventions)
+
+## Useful links
+
+- [Project Jira Page](https://aws-art-app.atlassian.net/jira/software/projects/AAAD/boards/1/roadmap)
+- [Amplify Library documentation](https://docs.amplify.aws/lib/q/platform/js/)
+- [Amplify CLI documentation](https://docs.amplify.aws/cli/)
+- [Ionic UI Components documentation](https://ionicframework.com/docs/components)
 
 ## Prerequisites
 

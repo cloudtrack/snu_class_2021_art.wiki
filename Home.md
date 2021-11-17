@@ -26,7 +26,7 @@
 
 1. `Node.js`
 
-      Install `Node.js` LTS (Currently `14.18.0`). You can directly download `Node.js` from [the official website](https://nodejs.org/en/). However, it is recommended to use [`nvs`](https://github.com/jasongin/nvs) to manage the `Node.js` distribution on your machine.
+      Install `Node.js` LTS (Currently `14.18.1`). You can directly download `Node.js` from [the official website](https://nodejs.org/en/). However, it is recommended to use [`nvs`](https://github.com/jasongin/nvs) to manage the `Node.js` distribution on your machine.
 
       To install `nvs`, simply run the following commands according to the OS of your local machine:
 

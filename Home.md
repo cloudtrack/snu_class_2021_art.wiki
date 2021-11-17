@@ -2,96 +2,97 @@
 
 ## Table of Contents
 
-- [Art Class App Developer Guide](#art-class-app-developer-guide)
-  - [Table of Contents](#table-of-contents)
-  - [Prerequisites](#prerequisites)
-    - [`Node.js`](#nodejs)
-    - [`ionic` framework](#ionic-framework)
-    - [Amazon Amplify](#amazon-amplify)
-    - [Android Studio (Android SDK)](#android-studio-android-sdk)
-  - [Build and run the project](#build-and-run-the-project)
-    - [Run in browser](#run-in-browser)
-    - [Run in Android Studio](#run-in-android-studio)
+- [Table of Contents](#table-of-contents)
+- [Prerequisites](#prerequisites)
+- [Build and run the project](#build-and-run-the-project)
+  - [Prepare the project](#prepare-the-project)
+  - [Run in browser](#run-in-browser)
+  - [Run in Android Studio](#run-in-android-studio)
+- [Project management conventions](#project-management-conventions)
+  - [Branch management](#branch-management)
+  - [Commit conventions](#commit-conventions)
 
 ## Prerequisites
 
-This project requires the following components to run properly: `Node.js`, `ionic` framework and AWS Amplify CLI. If you would like to run on Android devices, you would also need to install Android Studio.
+   This project requires the following components to run properly: `Node.js`, `ionic` framework and AWS Amplify CLI. If you would like to run on Android devices, you would also need to install Android Studio.
 
-### `Node.js`
+1. `Node.js`
 
-Install `Node.js` LTS (Currently `14.18.0`). You can directly download `Node.js` from [the official website](https://nodejs.org/en/). However, it is recommended to use [`nvs`](https://github.com/jasongin/nvs) to manage the `Node.js` distribution on your machine.
+      Install `Node.js` LTS (Currently `14.18.0`). You can directly download `Node.js` from [the official website](https://nodejs.org/en/). However, it is recommended to use [`nvs`](https://github.com/jasongin/nvs) to manage the `Node.js` distribution on your machine.
 
-To install `nvs`, simply run the following commands according to the OS of your local machine:
+      To install `nvs`, simply run the following commands according to the OS of your local machine:
 
-```shell
-# Windows
-choco install nvs
-# Mac, Linux
-export NVS_HOME="$HOME/.nvs"
-git clone https://github.com/jasongin/nvs "$NVS_HOME"
-. "$NVS_HOME/nvs.sh" install
-```
+   ```shell
+   # Windows
+   choco install nvs
+   # Mac, Linux
+   export NVS_HOME="$HOME/.nvs"
+   git clone https://github.com/jasongin/nvs "$NVS_HOME"
+   . "$NVS_HOME/nvs.sh" install
+   ```
 
-After installation, restart a new terminal to verify installation by typing
+   After installation, restart a new terminal to verify installation by typing
 
-```shell
-nvs --version
-```
+   ```shell
+   nvs --version
+   ```
 
-And then add `Node.js` LTS to `nvs` and activate it
+   And then add `Node.js` LTS to `nvs` and activate it
 
-```shell
-# Add Node.js LTS to nvs
-nvs add lts
-# Activate LTS
-nvs use lts
-```
+   ```shell
+   # Add Node.js LTS to nvs
+   nvs add lts
+   # Activate LTS
+   nvs use lts
+   ```
 
-Optionally, you can add `Node.js` LTS to your `PATH` to avoid repetitively activate it
+   Optionally, you can add `Node.js` LTS to your `PATH` to avoid repetitively activate it
 
-```shell
-nvs link lts
-```
+   ```shell
+   nvs link lts
+   ```
 
-Verify the activation of the correction `Node.js` by the following command
+   Verify the activation of the correction `Node.js` by the following command
 
-```shell
-node --verison
-```
+   ```shell
+   node --verison
+   ```
 
-which should print `v14.18.0`.
+   which should print `v14.18.0`.
 
-### `ionic` framework
+2. `ionic` framework
 
-Install `ionic` framework *globally* through `npm` (`yarn` or `pnpm` not recommended)
+   Install `ionic` framework *globally* through `npm` (`yarn` or `pnpm` not recommended)
 
-```shell
-npm install -g @ionic/cli
-```
+   ```shell
+   npm install -g @ionic/cli
+   ```
 
-Verify the installation by the following command
+   Verify the installation by the following command
 
-```shell
-ionic --version
-```
+   ```shell
+   ionic --version
+   ```
 
-### Amazon Amplify
+3. Amazon Amplify
 
-Install `amplify cli` *globally* through `npm` (`yarn` or `pnpm` not recommended).
+   Install `amplify cli` *globally* through `npm` (`yarn` or `pnpm` not recommended).
 
-```shell
-npm install -g @aws-amplify/cli
-```
+   ```shell
+   npm install -g @aws-amplify/cli
+   ```
 
-Follow the instructions in [Amplify CLI documentation](https://docs.amplify.aws/cli/start/install/) if it is your first time installing
+   Follow the instructions in [Amplify CLI documentation](https://docs.amplify.aws/cli/start/install/) if it is your first time installing
 
-### Android Studio (Android SDK)
+4. Android Studio (Android SDK)
 
-Install [Android Studio](https://developer.android.com/studio). It has already included the Android SDK.
+   Install [Android Studio](https://developer.android.com/studio). It has already included the Android SDK.
 
-Our application targets **API 29** or above.
+   Our application targets **API 29** or above.
 
 ## Build and run the project
+
+### Prepare the project
 
 Clone the repo and navigate to the *root* direcotry of this repo.
 
@@ -133,3 +134,26 @@ ionic serve
 ### Run in Android Studio
 
 Open the directory `android` in Android Studio and click `run` to see the application running on an emulator
+
+## Project management conventions
+
+### Branch management
+
+1. **DO NOT** try to commit on `main` branch directly -- It is not possible anyway.
+2. Create a new branch based on `develop` branch -- all the newest changes happen on this branch. We also reconcile possible conflicts between branches on this branch
+3. Open a new branch for *every* ticket in Jira.
+
+### Commit conventions
+
+
+There are two popular ways of writing a commit message: [Tim Pope style](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) (This is also recommended in the official guideline of Git, [Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)), and the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) style. The latter one is preferred in many large open-source projects since it dovetails [SemVer](https://semver.org/). Here we adopt the Tim Pope style, for it's succinctness.
+
+Here are the 7 rules for writing a good Tim Pope style commit message:
+
+1. Limit the subject line to 50 characters.
+2. Capitalize *only* the first letter in the subject line.
+3. *Don't* put a period at the end of the subject line.
+4. Put a blank line between the subject line and the body.
+5. Wrap the body at 72 characters.
+6. Use the imperative mood, but not past tense.
+7. Describe *what* was done and why, but not *how*.

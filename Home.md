@@ -9,6 +9,7 @@
   - [Prepare the project](#prepare-the-project)
   - [Run in browser](#run-in-browser)
   - [Run in Android Studio](#run-in-android-studio)
+  - [Run in Android using `ionic capacitor` with livereload](#run-in-android-using-ionic-capacitor-with-livereload)
 - [Project management conventions](#project-management-conventions)
   - [Branch management](#branch-management)
   - [Commit conventions](#commit-conventions)
@@ -135,13 +136,23 @@ ionic cap build android
 
 ### Run in browser
 
+It's fast to boot and will give you the chance to look at the console log through the debug mode in your browser.
+
 ```shell
 ionic serve
 ```
 
 ### Run in Android Studio
 
-Open the directory `android` in Android Studio and click `run` to see the application running on an emulator
+Open the directory `android` in Android Studio and click `run` to see the application running on an emulator. It will allow you to test some native features on Android.
+
+### Run in Android using `ionic capacitor` with livereload
+
+```bash
+ionic capacitor run android --livereload --external
+# or if you are lazy
+ionic cap run android -l --external
+```
 
 ## Project management conventions
 

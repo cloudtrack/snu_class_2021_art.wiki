@@ -148,6 +148,24 @@ Open the directory `android` in Android Studio and click `run` to see the applic
 
 ### Run in Android using `ionic capacitor` with livereload
 
+The `capacitor` plugin provided by `ionic` framework allows you to preview your app on an Android device or an Android virtual device. It requires `adb` installed since it detects the devices available using `adb`.
+
+If `adb` is not installed no your machine (you should have if you followed all the instructions above though), go to [the official site](https://developer.android.com/studio/releases/platform-tools) to get the platform tool. Alternatively, you can install through `choco` on Windows by the following command:
+
+```powershell
+choco install adb
+```
+
+Make sure that there are devices available to test on using `adb devices`
+
+```bash
+$ adb devices
+List of devices attached
+<your-device-id>        device
+```
+
+You can use the following command to run and debug the app in a live-reloading manner.
+
 ```bash
 ionic capacitor run android --livereload --external
 # or if you are lazy
@@ -164,6 +182,9 @@ ionic cap run android -l --external
 
 ### Commit conventions
 
+```diff
+- This is subject to change. I want to try conventional commits
+```
 
 There are two popular ways of writing a commit message: [Tim Pope style](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html) (This is also recommended in the official guideline of Git, [Pro Git](https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project)), and the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) style. The latter one is preferred in many large open-source projects since it dovetails [SemVer](https://semver.org/). Here we adopt the Tim Pope style, for it's succinctness.
 
